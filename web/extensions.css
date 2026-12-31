@@ -1,0 +1,46 @@
+#extensions { width: min(38rem, 94vw); overflow-wrap: anywhere; font-size: var(--small); }
+#extensions :is(code, textarea) { font: var(--small)/1.5 var(--mono); }
+#extensions code { color: var(--accent); }
+#extensions :is(input, textarea, select) {
+  width: 100%; min-width: 0; padding: var(--s2) var(--s3); border-radius: var(--small-radius);
+  border: var(--stroke) solid var(--line-strong); background: var(--bg);
+}
+#extensions textarea { resize: vertical; }
+.ext-switch {
+  display: flex; padding: var(--s1); margin-bottom: var(--s4);
+  background: var(--nav-surface); border-radius: var(--radius);
+}
+.ext-switch button { flex: 1; color: var(--muted); }
+.ext-switch button:hover { color: var(--text); }
+.ext-switch button[aria-pressed=true] { background: var(--surface); color: var(--text); font-weight: 600; }
+#skills-list, #mcp-list { margin-top: var(--s3); }
+.ext-row, .ext-server { display: grid; gap: var(--s3); padding-block: var(--s3); }
+.ext-row { grid-template-columns: minmax(0, 1fr) 7rem; align-items: start; }
+.ext-row + .ext-row, .ext-server + .ext-server { border-top: var(--stroke) solid var(--line-strong); }
+#extensions summary { cursor: pointer; font-weight: 600; }
+#extensions summary::marker { color: var(--muted); }
+#extensions summary:hover { color: var(--accent); }
+#extensions summary span {
+  display: block; padding-inline-start: var(--s4); font-weight: 400; color: var(--muted);
+}
+#extensions details[open] summary { margin-bottom: var(--s2); }
+#extensions details p { margin-block: var(--s2); }
+.ext-actions, #mcp-editor footer { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
+#extensions fieldset, #mcp-editor {
+  display: grid; gap: var(--s3); padding: 0; margin: 0; border: 0; min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#mcp-editor label { display: grid; gap: var(--s1); }
+#mcp-editor footer { justify-content: end; }
+.ext-empty { padding-block: var(--s6); color: var(--muted); }
+.ext-warning { color: var(--warning); }
+#add-mcp { margin-top: var(--s2); }
+#ext-status:not(:empty) { margin-top: var(--s3); color: var(--green); }
+#ext-status[data-error], #extensions .ext-danger { color: var(--danger); }
+.reply-skills { font-size: var(--caption); color: var(--muted); }
+@media (max-width: 32rem) {
+  #extensions { --height: 2.75rem; }
+  .ext-row { grid-template-columns: minmax(0, 1fr) 6rem; gap: var(--s2); }
+  #extensions select { padding-inline: var(--s1); }
+  #extensions summary span { padding: 0; }
+}
